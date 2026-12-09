@@ -1,0 +1,28 @@
+{
+  "name": "inkdraft-marketplace",
+  "description": "Official Claude plugin and read-only MCP connector workflows for InkDraft iPad handwriting, math derivations, diagrams, and annotated PDFs.",
+  "owner": {
+    "name": "Bradley Brewington"
+  },
+  "plugins": [
+    {
+      "name": "inkdraft",
+      "source": "./plugins/inkdraft",
+      "description": "Read and recheck handwritten iPad notes, math derivations, engineering diagrams, sketches, and PDF annotations in Claude through the read-only InkDraft connector.",
+      "relevance": {
+        "topic": "iPad handwritten notes and diagrams",
+        "signals": {
+          "hosts": [
+            "inkdraft.org",
+            "inkdraft-accounts-565660877538.us-central1.run.app"
+          ],
+          "filesRead": [
+            "**/*.inkdraft",
+            "**/*.tex",
+            "**/*.ipynb"
+          ]
+        }
+      }
+    }
+  ]
+}
