@@ -3,8 +3,23 @@
   "displayName": "InkDraft",
   "version": "1.0.0",
   "description": "Read and recheck handwritten iPad notes, math derivations, engineering diagrams, sketches, and PDF annotations in Claude through the read-only InkDraft connector.",
-  "icon": "assets/icon.png",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "ipad",
+    "handwriting",
+    "apple-pencil",
+    "math",
+    "equations",
+    "diagrams",
+    "pdf-annotation",
+    "stem",
+    "study",
+    "notebook"
+  ],
+  "documentationUrl": "https://inkdraft.org/connect",
+  "supportUrl": "https://inkdraft.org/support",
   "privacyPolicyUrl": "https://inkdraft.org/privacy",
+  "termsOfServiceUrl": "https://inkdraft.org/terms",
   "author": {
     "name": "Bradley Brewington",
     "url": "https://inkdraft.org"
