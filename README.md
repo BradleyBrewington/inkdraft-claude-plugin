@@ -4,6 +4,8 @@ Official Claude plugin bundle (`plugins/inkdraft`) and self-hosted Claude Market
 
 ## Quick Install
 
+**Start on your iPad:** [Download InkDraft from the App Store](https://apps.apple.com/us/app/inkdraft/id6814674280), then follow the [pairing guide](https://inkdraft.org/connect). Connected reading needs InkDraft Cloud and the same InkDraft account on iPad and when you authorize Claude. Open a document on iPad and wait for **Synced**. In Claude, have the connector finish a full read of that document before editing. After your edit, wait for **Synced** again and ask Claude to read the changed pages in the same conversation.
+
 - **Claude Connector Directory (standalone remote MCP connector):** [claude.ai/directory/inkdraft](https://claude.ai/directory/inkdraft) (`https://claude.ai/directory/connectors/inkdraft`)
 - **claude.ai / Claude Desktop / Cowork (Plugin + Skills + Connector):** Open **Customize → Plugins → Add → Add marketplace**, enter `BradleyBrewington/inkdraft-claude-plugin`, and select **InkDraft**.
 - **Claude Code CLI:**
