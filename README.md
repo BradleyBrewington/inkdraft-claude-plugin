@@ -11,8 +11,9 @@ Official Claude plugin bundle (`plugins/inkdraft`) and self-hosted Claude Market
 - **Claude Code:** To choose where the plugin is installed, add the marketplace and then select an install scope in the plugin details:
   ```text
   /plugin marketplace add BradleyBrewington/inkdraft-claude-plugin
-  /plugin install inkdraft@inkdraft-marketplace
   ```
+  Open `/plugin`, go to **Discover**, and choose **InkDraft** from `inkdraft-marketplace`. Select the install scope in the plugin details.
+
   The one-command shortcut requires Claude Code 2.1.275 or later. Starting with 2.1.339 it installs from this GitHub source at user scope without asking for confirmation:
   ```text
   /plugin install inkdraft --marketplace BradleyBrewington/inkdraft-claude-plugin
