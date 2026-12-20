@@ -8,10 +8,16 @@ Official Claude plugin bundle (`plugins/inkdraft`) and self-hosted Claude Market
 
 - **Claude Connector Directory (standalone remote MCP connector):** [claude.ai/directory/inkdraft](https://claude.ai/directory/inkdraft) (`https://claude.ai/directory/connectors/inkdraft`)
 - **claude.ai / Claude Desktop / Cowork (Plugin + Skills + Connector):** Open **Customize → Plugins → Add → Add marketplace**, enter `BradleyBrewington/inkdraft-claude-plugin`, and select **InkDraft**.
-- **Claude Code CLI:**
+- **Claude Code:** To choose where the plugin is installed, add the marketplace and then select an install scope in the plugin details:
+  ```text
+  /plugin marketplace add BradleyBrewington/inkdraft-claude-plugin
+  /plugin install inkdraft@inkdraft-marketplace
+  ```
+  The one-command shortcut requires Claude Code 2.1.275 or later. Starting with 2.1.339 it installs from this GitHub source at user scope without asking for confirmation:
   ```text
   /plugin install inkdraft --marketplace BradleyBrewington/inkdraft-claude-plugin
   ```
+  See [Claude Code’s installation guide](https://code.claude.com/docs/en/plugins/install#add-a-marketplace-and-install-in-one-command).
 
 ## What's Inside `plugins/inkdraft`
 
