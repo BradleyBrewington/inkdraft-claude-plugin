@@ -4,9 +4,19 @@ Work through your iPad handwriting, math derivations, system diagrams, Apple Pen
 
 This plugin pairs the read-only **InkDraft** remote MCP connector with structured workflows for checking handwritten STEM steps, reviewing diagrams and PDF annotations, and re-reading only the pages you revised on your iPad.
 
-## Install
+## Start on your iPad
 
-Install directly in Claude Code:
+[Download InkDraft from the App Store](https://apps.apple.com/us/app/inkdraft/id6814674280) and check the [setup and eligibility guide](https://inkdraft.org/connect) before starting any subscription. The iPad app can be installed and used for local handwriting independently; connected reads require an active InkDraft Cloud entitlement and a Claude account that supports the connector. The optional plugin does not install the iPad app or grant Cloud access.
+
+## Install the optional Claude plugin
+
+Choose **one** plugin source. If InkDraft is already listed in the official Claude Code plugin directory, open the Discover tab, search for InkDraft and choose an install scope (or use the shell command below for this project only):
+
+```sh
+claude plugin install inkdraft@anthropic-plugin-directory --scope local
+```
+
+If it is not listed in your Claude Code client, use the self-hosted marketplace instead (the one-command shortcut on recent Claude Code versions installs at user scope; see the [official install guide](https://code.claude.com/docs/en/plugins/install) for other scopes):
 
 ```text
 /plugin install inkdraft --marketplace BradleyBrewington/inkdraft-claude-plugin
@@ -16,11 +26,11 @@ Or on `claude.ai` and Claude Desktop (**Customize → Plugins → Add → Add ma
 
 ## Use it
 
-1. Install **InkDraft** on your iPad from the [App Store](https://apps.apple.com/us/app/inkdraft/id6814674280) and sign into your InkDraft account.
+1. Install **InkDraft** on your iPad from the [App Store](https://apps.apple.com/us/app/inkdraft/id6814674280). Open Start writing, then the account icon and **Account & connections**. Sign into your InkDraft account; check Claude availability first, then confirm InkDraft Cloud is active. If already subscribed, use **Restore Purchases** rather than paying twice.
 2. Connect the bundled **InkDraft** connector in Claude using the exact same sign-in method and InkDraft account as on your iPad.
 3. Open a notebook document or annotated PDF in InkDraft on your iPad and wait until it shows **Synced**.
-4. Ask Claude to read your open InkDraft work—for example, to find the first incorrect step in a derivation without spoiling the full solution, transcribe equations while preserving your notation, or verify the blocks, arrows, and labels in a diagram.
-5. Revise your handwriting on your iPad, wait for **Synced**, and ask Claude to recheck your updated work. Claude fetches only the changed pages from your baseline revision.
+4. Ask Claude to finish reading the entire open InkDraft document—for example, to find the first incorrect step in a derivation without spoiling the full solution, transcribe equations while preserving your notation, or verify the blocks, arrows, and labels in a diagram.
+5. Revise your handwriting on your iPad, wait for **Synced**, and ask Claude to recheck in the same conversation. A complete changed-page read uses the prior revision, retains unchanged pages, and follows all continuation cursors. If the old revision is unavailable or the document changed during the read, a new complete read is needed. See the [MCP reference](https://inkdraft.org/mcp-reference).
 
 Included skills and commands:
 

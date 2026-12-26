@@ -8,8 +8,8 @@ description: Review handwritten iPad diagrams, circuits, control blocks, free-bo
 Follow this workflow when inspecting diagrams, sketches, schematics, or PDF annotations synced from InkDraft on iPad:
 
 1. **Read complete page context:**
-   - On a first read or after a document switch, call `get_full_document` and follow `nextCursor` until `complete` is `true`. Record `documentId` and `revision`.
-   - On a follow-up check after the user updates labels, arrows, or annotations on their iPad, call `get_document_changes` with `documentId` and `sinceRevision` (falling back to `get_full_document` if `resync_required`).
+   - On a first read or after a document switch, call `get_full_document({})`, retain all returned images and page metadata, then follow every `nextCursor` with `get_full_document({cursor: returnedCursor})` until `complete: true` and `nextCursor: null`. Save the document ID and revision only after the full read completes.
+   - On a follow-up check after the user updates labels, arrows, or annotations on their iPad, call `get_document_changes({documentId, sinceRevision: priorRevision})`. Follow **every** `nextCursor` using the same document ID and original prior revision throughout; do not advance the baseline on an intermediate batch. Apply the returned page images, retain unchanged images, apply `removedPageIds`, title and `pageOrder` (a metadata-only response is valid), and update the baseline only after the final cursor is null. If `resync_required` or `revision_conflict` occurs, discard partial or mixed-revision results and start a new complete full read. If there is no complete baseline in this conversation, start with a full read instead.
 2. **Inventory visible elements faithfully:**
    - List the visible blocks, nodes, components, arrows/connections, coordinate axes, polarities, signs, and handwritten callouts or PDF margin notes before drawing conclusions.
    - Flag any overlapping arrows, unlabeled terminals, or ambiguous handwritten labels and ask the user to clarify instead of inventing geometry, dimensions, or requirements.
